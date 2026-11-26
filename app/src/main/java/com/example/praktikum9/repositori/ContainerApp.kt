@@ -40,3 +40,11 @@ class DefaultContainerApp(toMediaType: String.() -> Unit) : ContainerApp{
     override val repositoryDataSiswa: RepositoryDataSiswa by lazy {
         JaringanRepositoryDataSiswa(retrofitService) }
 }
+
+class AplikasiDataSiswa : Application() {
+    lateinit vamenyiapkan DefaultContainerApp pada kelas AplikasiDataSiswar container : ContainerApp
+    override fun onCreate() {
+        super.onCreate()
+        this.container = DefaultContainerApp()
+    }
+}
