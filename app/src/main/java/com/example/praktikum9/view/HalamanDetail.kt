@@ -63,7 +63,7 @@ fun DetailSiswaScreen(
                 onClick = {
                     when (uiState) {
                         is StatusUIDetail.Success ->
-                            navigateToEditItem(uiState.satusiswa.id)
+                            navigateToEditItem(uiState.satuSiswa.id)
                         else -> {}
                     }
                 },
@@ -107,7 +107,7 @@ private fun BodyDetailDataSiswa(
         var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
         when (statusUIDetail) {
             is StatusUIDetail.Success -> DetailDataSiswa(
-                siswa = statusUIDetail.satusiswa,
+                siswa = statusUIDetail.satuSiswa,
                 modifier = Modifier.fillMaxWidth()
             )
             else -> {}

@@ -7,7 +7,7 @@ object DestinasiDetail: DestinasiNavigasi {
 
     override val titleRes = R.string.detail_siswa
 
-    const val siswaIdArg = "idSiswa"
+    const val itemIdArg = "idSiswa"
 
-    val routeWithArgs = "$route/{$siswaIdArg}"
+    val routeWithArgs = "$route/{$itemIdArg}"
 }

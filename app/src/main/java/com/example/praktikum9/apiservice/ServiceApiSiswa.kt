@@ -2,9 +2,11 @@ package com.example.praktikum9.apiservice
 
 import com.example.praktikum9.modeldata.DataSiswa
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
+import retrofit2.http.Query
 
 interface ServiceApiSiswa {
     @GET("bacaTeman.php")
@@ -15,8 +17,11 @@ interface ServiceApiSiswa {
     .Response<Void>
 
     @GET("baca1Teman.php/{id}")
-    suspend fun getStatuSiswa(@query("id") id: Int): DataSiswa
+    suspend fun getStatuSiswa(@Query("id") id: Int): DataSiswa
 
     @PUT("editTM.php/{id}")
-    suspend fun editSatuSiswa(@query"id") id:Int,@Body dataSiswa: DataSiswa):retrofit2.Response<Void>
+    suspend fun editSatuSiswa(@Query ("id") id:Int,@Body dataSiswa: DataSiswa):retrofit2.Response<Void>
+
+    @DELETE("deleteTM.php/{id}")
+    suspend fun hapusSatuSiswa(@Query("id") id: Int): retrofit2.Response<Void>
 }

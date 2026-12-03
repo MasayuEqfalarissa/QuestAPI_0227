@@ -8,6 +8,8 @@ import com.example.praktikum9.repositori.RepositoryDataSiswa
 import com.example.praktikum9.uicontroller.route.DestinasiEdit
 import kotlinx.coroutines.launch
 import retrofit2.Response
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 
 class EditViewModel (savedStateHandle: SavedStateHandle, private val repositoriDataSiswa: RepositoryDataSiswa) : ViewModel() {
     var uiStateSiswa by mutableStateOf(UIStateSiswa())
@@ -17,7 +19,7 @@ class EditViewModel (savedStateHandle: SavedStateHandle, private val repositoriD
     init {
         viewModelScope.launch {
             uiStateSiswa = repositoriDataSiswa.getSatuSiswa(idSiswa)
-                .toUIStateSiswa(true)
+                .toUiStateSiswa(true)
         }
     }
 

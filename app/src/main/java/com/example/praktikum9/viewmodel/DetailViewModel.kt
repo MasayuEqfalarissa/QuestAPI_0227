@@ -19,7 +19,7 @@ import java.io.IOException
 
 
 sealed interface StatusUIDetail {
-    data class Success(val satusiswa: DetailSiswa) : StatusUIDetail
+    data class Success(val satuSiswa: DataSiswa) : StatusUIDetail
     object Error : StatusUIDetail
     object Loading : StatusUIDetail
 }
@@ -38,7 +38,7 @@ class DetailViewModel (savedStateHandle: SavedStateHandle, private val repositor
         viewModelScope.launch {
             statusUIDetail = StatusUIDetail.Loading
             statusUIDetail = try {
-                StatusUIDetail.Success(repositoriDataSiswa.getSatuSiswa(idSiswa))
+                StatusUIDetail.Success(satuSiswa = repositoriDataSiswa.getSatuSiswa(idSiswa))
             } catch (e: IOException) {
                 StatusUIDetail.Error
             } catch (e: HttpException){
@@ -49,7 +49,7 @@ class DetailViewModel (savedStateHandle: SavedStateHandle, private val repositor
 
     @SuppressLint("SuspiciousIndentation")
     suspend fun hapusSatuSiswa() {
-        val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
+        val resp: Response<Void> = repositoriDataSiswa.hapusSatuSiswa(idSiswa)
         if (resp.isSuccessful) {
             println("Sukses Hapus Data : ${resp.message()}")
         } else {
